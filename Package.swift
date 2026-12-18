@@ -4,7 +4,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "BuildDatePackage",
+    name: "BuildDatePluginPackage",
     products: [
         .plugin(
             name: "BuildDatePlugin",
