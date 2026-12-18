@@ -4,7 +4,7 @@ import Testing
 @Test
 func compileDateIsGeneratedWithCurrentBuildTime() {
     let date: Date = BuildDate.date
-    let elapsed = Date.now.timeIntervalSince(date).magnitude
+    let elapsed = Date.now.timeIntervalSince(date)
     #expect(elapsed < 5)
 }
 
