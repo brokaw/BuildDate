@@ -45,4 +45,6 @@ enum BuildDate {
 }
 ```
 
-Xcode puts ` BuildDate.swift `in the DerivedData folder, inside , so it won't show up in the file navigator. If you command-click on
+Xcode put` BuildDate.swift `in an intermediate build product folder, so it won't show up in the file navigator. You also don't have to worry about accidently adding a generated file to your repository.
+
+If you command-click on a symbol name in your source, Xcode finds and opens the file.
