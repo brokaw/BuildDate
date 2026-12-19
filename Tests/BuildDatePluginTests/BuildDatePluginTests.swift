@@ -10,12 +10,11 @@ func buildDateIsGeneratedWithCurrentBuildTime() {
 }
 
 @Test func buildDateIsSelfConsistent() throws {
-    let buildDateString = BuildDate.rawValue
+    let rawValue: Int = BuildDate.rawValue
 
-    let seconds: Int = try #require(Int(buildDateString))
-    #expect(seconds == Int(BuildDate.timeIntervalSince1970))
+    #expect(rawValue == Int(BuildDate.timeIntervalSince1970))
 
-    let interval: TimeInterval = try #require(TimeInterval(buildDateString))
+    let interval = TimeInterval(rawValue)
     let date = Date(timeIntervalSince1970: interval)
     #expect(date == BuildDate.date)
 }
