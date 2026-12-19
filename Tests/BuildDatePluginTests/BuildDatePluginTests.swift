@@ -2,18 +2,19 @@ import Foundation
 import Testing
 
 @Test
-func compileDateIsGeneratedWithCurrentBuildTime() {
+func buildDateIsGeneratedWithCurrentBuildTime() {
     let date: Date = BuildDate.date
     let elapsed = Date.now.timeIntervalSince(date)
-    #expect(elapsed < 5)
+    #expect((0..<5).contains(elapsed))
 }
 
-@Test func compileDateIsSelfConsistent() throws {
+@Test func buildDateIsSelfConsistent() throws {
     let buildDateString = BuildDate.rawValue
 
-    let interval: Int = try #require(Int(buildDateString))
-    #expect(interval == Int(BuildDate.timeIntervalSince1970))
+    let seconds: Int = try #require(Int(buildDateString))
+    #expect(seconds == Int(BuildDate.timeIntervalSince1970))
 
-    let date = try Date(timeIntervalSince1970: #require(TimeInterval(buildDateString)))
+    let interval: TimeInterval = try #require(TimeInterval(buildDateString))
+    let date = Date(timeIntervalSince1970: interval)
     #expect(date == BuildDate.date)
 }
