@@ -1,4 +1,4 @@
-# BuildDatePluginPackage
+# BuildDate
 
 If you miss the `__DATE__` macro in C and Objective-C, this is for you. *BuildDate* implements a [Build Plugin](https://docs.swift.org/latest/documentation/packagemanagerdocs/plugins) to use in Xcode or SPM.
 
