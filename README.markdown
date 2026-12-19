@@ -1,10 +1,49 @@
 # BuildDate
 
-If you wish Swift had a `__DATE__` macro like C and Objective-C, this is for you. **BuildDate** implements a [Build Plugin](https://docs.swift.org/latest/documentation/packagemanagerdocs/plugins) to use in Xcode or SPM. When enabled, it adds a `TimeInterval` and a `Date` property that represent the time the last build ran.
+If you wish Swift had a `__DATE__` macro like C and Objective-C, this is for you. **BuildDate** implements a [Build Plugin](https://docs.swift.org/latest/documentation/packagemanagerdocs/plugins) to use in Xcode or Swift Package Manager. When enabled, it adds a `TimeInterval` and a `Date` property that represent the time the last build ran.
 
 ## Installing
 
-For swift package manager, add a BuildDate dependency to your package, and a plugin to your target. Follow the documentation at [Enable a Build Plugin](https://docs.swift.org/latest/documentation/packagemanagerdocs/enablebuildplugin).
+### Swift Package Manager
+
+SPM usage is documented in [Enable a Build Plugin](https://docs.swift.org/latest/documentation/packagemanagerdocs/enablebuildplugin). An example package description file is below.
+
+```swift
+import PackageDescription
+
+let package = Package(
+    name: "HelloWorld",
+    dependencies: [
+        .package(
+            url: "https://github.com/brokaw/BuildDate.git",
+            from: "1.0.0"
+        ),
+    ],
+    targets: [
+        // Targets are the basic building blocks of a package, defining a module or a test suite.
+        // Targets can depend on other targets in this package and products from dependencies.
+        .executableTarget(
+            name: "HelloWorld",
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+            plugins: [
+                .plugin(name: "BuildDatePlugin",
+                        package: "BuildDate")
+            ],
+        ),
+        .testTarget(
+            name: "HelloWorldTests",
+            dependencies: ["HelloWorld"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
+    ]
+)
+```
+
+### Xcode
 
 For Xcode, add the BuildDate package to the project dependencies, then add a _Run Build Tool Plugins_ build phase.
 
@@ -68,4 +107,4 @@ enum BuildDate {
 
 Xcode puts BuildDate.swift in an intermediate build product folder, so it won't show up in the file navigator. You also don't have to worry about accidentally adding a generated file to your repository.
 
-If you command-click on a symbol name in your source, Xcode finds and opens the file.
+If you command-click on a symbol name in your source, Xcode (often) finds and opens the file.
