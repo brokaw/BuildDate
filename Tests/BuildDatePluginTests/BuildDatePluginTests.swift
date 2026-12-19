@@ -1,3 +1,4 @@
+#if canImport(Testing)
 import Foundation
 import Testing
 
@@ -18,3 +19,4 @@ func buildDateIsGeneratedWithCurrentBuildTime() {
     let date = Date(timeIntervalSince1970: interval)
     #expect(date == BuildDate.date)
 }
+#endif
